@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Буст – интенсив для подростков</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,300&family=Manrope:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --text: #1a1916;
+      --muted: #6b6860;
+      --faint: #e8e5df;
+      --accent: #1a1916;
+      --accent-light: #f0ede6;
+      --border: #d8d4cc;
+      --serif: 'Spectral', Georgia, serif;
+      --sans: 'Manrope', system-ui, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Layout */
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .container--wide {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Nav */
+    nav {
+      padding: 28px 0 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav .container {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 300;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 72px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(36px, 6vw, 52px);
+      font-weight: 300;
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      margin-bottom: 28px;
+      color: var(--text);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .hero-lead {
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 560px;
+      margin-bottom: 48px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      max-width: 480px;
+      background: var(--surface);
+      margin-bottom: 48px;
+    }
+
+    .hero-stat {
+      flex: 1;
+      padding: 20px 24px;
+      border-right: 1px solid var(--border);
+    }
+
+    .hero-stat:last-child {
+      border-right: none;
+    }
+
+    .hero-stat-value {
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .hero-stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .btn {
+      display: inline-block;
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      padding: 14px 32px;
+      background: var(--text);
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+
+    .btn:hover {
+      opacity: 0.82;
+    }
+
+    .btn-note {
+      display: inline-block;
+      margin-left: 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Section base */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: clamp(26px, 4vw, 34px);
+      font-weight: 300;
+      line-height: 1.25;
+      margin-bottom: 24px;
+      letter-spacing: -0.005em;
+    }
+
+    p {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-weight: 300;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    p strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* What you build */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 48px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      padding: 32px 28px;
+    }
+
+    .project-num {
+      font-family: var(--serif);
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+
+    .project-title {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .project-desc {
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .project-card.bonus {
+      background: var(--accent-light);
+    }
+
+    /* Schedule */
+    .days-list {
+      margin-top: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .day-row {
+      background: var(--surface);
+      display: grid;
+      grid-template-columns: 160px 1fr;
+    }
+
+    .day-label {
+      padding: 28px 28px;
+      border-right: 1px solid var(--border);
+    }
+
+    .day-num {
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .day-duration {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .day-content {
+      padding: 28px 32px;
+    }
+
+    .day-content h3 {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .day-content p {
+      font-size: 14px;
+      margin: 0;
+    }
+
+    /* Why */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 48px;
+    }
+
+    .why-item {}
+
+    .why-item h3 {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .why-item p {
+      font-size: 14px;
+    }
+
+    /* Who */
+    .who-list {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .who-item {
+      background: var(--surface);
+      padding: 20px 28px;
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--muted);
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .who-dash {
+      flex-shrink: 0;
+      width: 12px;
+      height: 1px;
+      background: var(--border);
+      margin-top: 10px;
+    }
+
+    /* For parents */
+    .parents-box {
+      margin-top: 48px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .parents-header {
+      background: var(--accent-light);
+      padding: 20px 28px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .parents-body {
+      background: var(--surface);
+      padding: 28px;
+    }
+
+    .parents-body p {
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .parents-results {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .parents-result-item {
+      background: var(--surface);
+      padding: 16px 20px;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text);
+    }
+
+    /* Details table */
+    .details-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 48px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .details-table tr {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .details-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .details-table td {
+      padding: 16px 24px;
+      font-size: 14px;
+      background: var(--surface);
+    }
+
+    .details-table td:first-child {
+      width: 40%;
+      color: var(--muted);
+      font-weight: 400;
+      border-right: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .details-table td:last-child {
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    /* Focus group */
+    .focus-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 72px 0;
+    }
+
+    .focus-conditions {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .focus-condition {
+      background: var(--surface);
+      padding: 20px 28px;
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 16px;
+      align-items: baseline;
+    }
+
+    .focus-condition-num {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 300;
+      color: var(--faint);
+      line-height: 1;
+    }
+
+    .focus-condition-text h4 {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .focus-condition-text p {
+      font-size: 13px;
+      margin: 0;
+    }
+
+    /* CTA */
+    .cta {
+      padding: 88px 0;
+    }
+
+    .cta h2 {
+      margin-bottom: 16px;
+    }
+
+    .cta p {
+      margin-bottom: 40px;
+      font-size: 17px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+    }
+
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-logo {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--muted);
+    }
+
+    .footer-contact {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .day-row {
+        grid-template-columns: 1fr;
+      }
+
+      .day-label {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .hero-stats {
+        flex-direction: column;
+        max-width: 100%;
+      }
+
+      .hero-stat {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .hero-stat:last-child {
+        border-bottom: none;
+      }
+
+      .parents-results {
+        grid-template-columns: 1fr;
+      }
+
+      .btn-note {
+        display: block;
+        margin-left: 0;
+        margin-top: 12px;
+      }
+
+      footer .container {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <div class="container">
+      <div class="nav-logo">AI Буст</div>
+      <div class="nav-tag">Интенсив для подростков</div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="container">
+      <div class="hero-label">Практический курс</div>
+      <h1>Всего 6 часов –<br>и подросток научится<br>работать с <em>AI самостоятельно</em></h1>
+      <p class="hero-lead">
+        Не слушать лекции, а делать. За 2 дня участник собирает несколько настоящих проектов и понимает, как
+        использовать AI для любых своих задач.
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-value">6</div>
+          <div class="hero-stat-label">часов за 2 дня</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">13–18</div>
+          <div class="hero-stat-label">лет, опыт не нужен</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value">до 10</div>
+          <div class="hero-stat-label">человек в группе</div>
+        </div>
+      </div>
+      <a href="#zapisatsya" class="btn">Записаться</a>
+      <span class="btn-note">Дата и стоимость уточняются</span>
+    </div>
+  </div>
+
+  <!-- What you build -->
+  <section>
+    <div class="container">
+      <div class="section-label">Что будет сделано</div>
+      <h2>Четыре проекта за шесть часов</h2>
+      <p>Никакой лишней теории. Только практика, понятные шаги и результат, который остаётся у участника.</p>
+
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-num">01</div>
+          <div class="project-title">AI-ассистент</div>
+          <p class="project-desc">Участник настроит помощника под свои задачи – учёбу, спорт, режим, хобби, личные
+            планы.</p>
+        </div>
+        <div class="project-card">
+          <div class="project-num">02</div>
+          <div class="project-title">Игра в браузере</div>
+          <p class="project-desc">Сделает свою игру и сразу запустит её на ноутбуке.</p>
+        </div>
+        <div class="project-card">
+          <div class="project-num">03</div>
+          <div class="project-title">Сайт</div>
+          <p class="project-desc">Соберёт собственную страницу – о себе, проекте, портфолио или любой идее.</p>
+        </div>
+        <div class="project-card bonus">
+          <div class="project-num">04 – бонус</div>
+          <div class="project-title">Дополнительный проект</div>
+          <p class="project-desc">Telegram-бот, генерация изображений, AI-презентация или другой формат по выбору
+            группы.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule -->
+  <section>
+    <div class="container">
+      <div class="section-label">Как проходит</div>
+      <h2>Два дня, три часа каждый</h2>
+      <p>Структура простая: сначала участник разбирается, как правильно ставить задачи AI, а потом сразу применяет это
+        на практике.</p>
+
+      <div class="days-list">
+        <div class="day-row">
+          <div class="day-label">
+            <div class="day-num">1</div>
+            <div class="day-duration">3 часа</div>
+          </div>
+          <div class="day-content">
+            <h3>Как работать с AI – и первые проекты</h3>
+            <p>Участник учится ставить задачи AI так, чтобы получать стабильный и полезный результат. Сразу применяет
+              это на практике: делает ассистента и игру.</p>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">
+            <div class="day-num">2</div>
+            <div class="day-duration">3 часа</div>
+          </div>
+          <div class="day-content">
+            <h3>Сайт и закрепление навыка</h3>
+            <p>Делает сайт и закрепляет навык на ещё одном проекте. К концу у него есть готовые работы и понимание, как
+              дальше использовать AI для любых задач.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section>
+    <div class="container">
+      <div class="section-label">Почему это полезно</div>
+      <h2>За короткое время – сразу два результата</h2>
+
+      <div class="why-grid">
+        <div class="why-item">
+          <h3>Быстрый результат</h3>
+          <p>Уже за 6 часов у участника появляется несколько своих готовых проектов, которые он сделал сам.</p>
+        </div>
+        <div class="why-item">
+          <h3>Навык, который остаётся</h3>
+          <p>Он понимает не только что нажать, но и как работать вместе с AI – чтобы потом самостоятельно собирать новые
+            вещи под свои идеи.</p>
+        </div>
+      </div>
+
+      <div
+        style="margin-top: 48px; padding: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: 4px;">
+        <p
+          style="font-family: var(--serif); font-size: 20px; font-weight: 300; line-height: 1.5; color: var(--text); margin: 0; font-style: italic;">
+          Главный результат не в том, что участник просто соберёт несколько проектов на занятии. Главный результат в
+          том, что он поймёт, как использовать AI так, чтобы потом самостоятельно воплощать свои идеи.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who -->
+  <section>
+    <div class="container">
+      <div class="section-label">Кому подойдёт</div>
+      <h2>Опыт не нужен</h2>
+      <p>Нужен только ноутбук и готовность попробовать.</p>
+
+      <div class="who-list">
+        <div class="who-item">
+          <div class="who-dash"></div>
+          Тем, кто хочет быстро и без сложного входа разобраться в AI
+        </div>
+        <div class="who-item">
+          <div class="who-dash"></div>
+          Тем, кто хочет не слушать лекции, а делать что-то руками
+        </div>
+        <div class="who-item">
+          <div class="who-dash"></div>
+          Тем, кто хочет научиться реализовывать свои проекты, даже без опыта в программировании
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- For parents -->
+  <section>
+    <div class="container">
+      <div class="section-label">Для родителей</div>
+      <h2>Коротко и по существу</h2>
+
+      <div class="parents-box">
+        <div class="parents-header">Что получает подросток на выходе</div>
+        <div class="parents-body">
+          <p>Это короткий практический интенсив – всего 6 часов за 2 дня. Но за это время подросток получает не просто
+            знакомство с AI и не разовый вау-эффект.</p>
+          <p>Он получает базовый навык, который сможет применять дальше сам: в учёбе, личных задачах и собственных
+            проектах.</p>
+
+          <div class="parents-results" style="grid-template-columns: 1fr;">
+            <div class="parents-result-item"><strong style="opacity: 0.2;">01</strong> &nbsp; AI-ассистент под его задачи</div>
+            <div class="parents-result-item"><strong style="opacity: 0.2;">02</strong> &nbsp; Игра в браузере</div>
+            <div class="parents-result-item"><strong style="opacity: 0.2;">03</strong> &nbsp; Собственный сайт</div>
+            <div class="parents-result-item"><strong style="opacity: 0.2;">04</strong> &nbsp; Навык работы с AI самостоятельно</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Details -->
+  <section>
+    <div class="container">
+      <div class="section-label">Детали</div>
+      <h2>Формат и условия</h2>
+
+      <table class="details-table">
+        <tr>
+          <td>Стоимость</td>
+          <td>Бесплатно</td>
+        </tr>
+        <tr>
+          <td>Формат</td>
+          <td>Очно, 2 дня по 3 часа</td>
+        </tr>
+
+        <tr>
+          <td>Длительность</td>
+          <td>6 часов</td>
+        </tr>
+        <tr>
+          <td>Возраст</td>
+          <td>13–18 лет</td>
+        </tr>
+        <tr>
+          <td>Размер группы</td>
+          <td>До 10 человек</td>
+        </tr>
+        <tr>
+          <td><strong>Что нужно взять</strong></td>
+          <td><strong>Ноутбук (Windows или Mac), аккаунт ChatGPT или Claude</strong></td>
+        </tr>
+        <tr>
+          <td>Опыт</td>
+          <td>Не нужен</td>
+        </tr>
+        <tr>
+          <td>Дата</td>
+          <td>Уточняется</td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- Focus group -->
+  <div class="focus-section">
+    <div class="container">
+      <div class="section-label">Фокус-группа</div>
+      <h2>Участие бесплатно</h2>
+      <p>Участники фокус-группы проходят интенсив бесплатно. Взамен – три условия.</p>
+
+      <div class="focus-conditions">
+        <div class="focus-condition">
+          <div class="focus-condition-num">1</div>
+          <div class="focus-condition-text">
+            <h4>Обратная связь</h4>
+            <p>Предоставить честную обратную связь о курсе в формате короткого видео-отзыва.</p>
+          </div>
+        </div>
+        <div class="focus-condition">
+          <div class="focus-condition-num">2</div>
+          <div class="focus-condition-text">
+            <h4>Использование материалов</h4>
+            <p>Дать согласие на использование видео-отзывов в маркетинговых и образовательных целях.</p>
+          </div>
+        </div>
+        <div class="focus-condition">
+          <div class="focus-condition-num">3</div>
+          <div class="focus-condition-text">
+            <h4>Фото- и видеосъёмка</h4>
+            <p>Согласиться на частичную съёмку во время занятий с возможностью использования материалов в коммуникации
+              проекта.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta" id="zapisatsya">
+    <div class="container">
+      <div class="section-label">Записаться</div>
+      <h2>Оставить заявку</h2>
+      <p>Дата уточняется. Оставьте заявку – мы свяжемся, когда всё будет готово.</p>
+      <a href="#" class="btn">Оставить заявку</a>
+      <span class="btn-note">Вопросы: TBD</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-logo">AI Буст</div>
+      <div class="footer-contact">Интенсив для подростков 13–18 лет</div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
